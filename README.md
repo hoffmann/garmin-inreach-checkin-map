@@ -6,10 +6,12 @@ You can checkout a live demo at <https://hoffmann.github.io/garmin-inreach-check
 
 ## Files
 
-- `leaflet-checkin.js` — Leaflet plugin
-- `leaflet-checkin.css` — Sidebar styles
-- `map.html` — Example usage
-- `positions.json` — Example data
+- `html/leaflet-checkin.js` — Leaflet plugin
+- `html/leaflet-checkin.css` — Sidebar styles
+- `html/map.html` — Example usage
+- `html/positions.json` — Example data
+- `imap_mail_poll.py` — IMAP poller that extracts positions from Garmin inReach emails
+- `test_imap_mail_poll.py` — Tests for the IMAP poller
 
 ## Usage
 
@@ -91,3 +93,46 @@ The plugin expects a JSON array of position objects:
 - Other message tooltips only appear at zoom level >= `tooltipMinZoom`
 - Clicking a sidebar entry pans/zooms to the marker and highlights it
 - Clicking a marker on the map highlights the corresponding sidebar entry
+
+## IMAP Mail Poller
+
+`imap_mail_poll.py` connects to an IMAP server and searches the inbox for Garmin inReach notification emails. It extracts GPS positions and messages, then merges them into `html/positions.json`.
+
+### Setup
+
+The script uses only the Python standard library — no external dependencies required.
+
+Set the following environment variables:
+
+| Variable        | Description              |
+|-----------------|--------------------------|
+| `IMAP_HOST`     | IMAP server hostname     |
+| `IMAP_USER`     | IMAP username            |
+| `IMAP_PASSWORD`  | IMAP password            |
+
+### Running
+
+```bash
+export IMAP_HOST=mail.example.com
+export IMAP_USER=user@example.com
+export IMAP_PASSWORD=secret
+python3 imap_mail_poll.py
+```
+
+### How it works
+
+1. Connects to the IMAP server via SSL
+2. Searches the inbox for emails from `no.reply.inreach@garmin.com` or with "inReach message" in the subject
+3. Parses each email to extract:
+   - The message text (first line of the body)
+   - GPS coordinates (`Lat ... Lon ...`)
+   - The inReach link URL
+4. Loads existing `html/positions.json` (or starts with an empty list)
+5. Appends only new entries (deduplicated by timestamp), preserving existing data
+6. Sorts all entries by timestamp and writes back to `html/positions.json`
+
+### Tests
+
+```bash
+uv run --with pytest pytest test_imap_mail_poll.py -v
+```
