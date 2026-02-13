@@ -2,6 +2,8 @@
 
 A Leaflet plugin that displays GPS check-in positions on a map with an interactive sidebar.
 
+You can checkout a live demo at <https://hoffmann.github.io/garmin-inreach-checkin-map/html/map.html>
+
 ## Files
 
 - `leaflet-checkin.js` — Leaflet plugin
