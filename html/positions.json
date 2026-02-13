@@ -1,0 +1,21 @@
+[
+  {
+    "timestamp": "2026-02-13T05:30:00Z",
+    "lat": 27.8452,
+    "lon": 86.9185
+  },
+  {
+    "timestamp": "2026-02-13T10:15:00Z",
+    "lat": 27.8563,
+    "lon": 86.9278,
+    "msg": "Reached West Col Pass at 6143m, weather is clear.",
+    "url": "https://greathimalayatrail.de/"
+  },
+  {
+    "type": "message",
+    "timestamp": "2026-02-13T15:45:00Z",
+    "lat": 27.8671,
+    "lon": 86.9362,
+    "msg": "Descended to Hongu basin, setting up camp."
+  }
+]
